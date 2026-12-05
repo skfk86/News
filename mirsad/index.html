@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d12">
+<meta name="description" content="مرصاد — أخبار مصر والسعودية والسودان لحظة بلحظة">
+<title>مرصاد — أخبار لحظة بلحظة</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Noto+Kufi+Arabic:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#feed">تخطَّ إلى الأخبار</a>
+<header class="top">
+  <div class="brand">
+    <img src="icon.svg" alt="" width="34" height="34">
+    <div><h1>مرصاد</h1><p id="updated" aria-live="polite">جارٍ التحميل…</p></div>
+  </div>
+  <div class="actions">
+    <button class="icon-btn" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+<div class="search" id="searchBar" hidden>
+  <input id="q" type="search" placeholder="ابحث في الأخبار…" aria-label="ابحث في الأخبار" autocomplete="off">
+</div>
+<nav class="countries" role="tablist" aria-label="الدولة" id="countries"></nav>
+<nav class="cats" aria-label="التصنيف" id="cats"></nav>
+<main id="feed" tabindex="-1" aria-busy="true"></main>
+<nav class="bottom" aria-label="التنقل">
+  <button class="tab active" data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>الرئيسية</span></button>
+  <button class="tab" data-view="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>المحفوظات</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js" defer></script>
+</body>
+</html>
