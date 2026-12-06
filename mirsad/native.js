@@ -8,12 +8,15 @@
   const ADS = { banner: 'ca-app-pub-3940256099942544/6300978111', interstitial: 'ca-app-pub-3940256099942544/1033173712' };
   const premium = () => localStorage.getItem('premium') === '1';
   let opens = 0;
+  const setAd = h => { document.documentElement.style.setProperty('--ad-h', `${Math.ceil(h)}px`); document.body.classList.toggle('has-banner', h > 0); };
   async function ads() {
     if (premium() || !P.AdMob) return;
     try {
       await P.AdMob.initialize({});
-      await P.AdMob.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 64 });
-      document.body.classList.add('has-banner');
+      // نرفع شريط التنقل فوق الإعلان بمقدار ارتفاعه الفعلي
+      P.AdMob.addListener('bannerSizeChanged', s => setAd(s?.height || 0));
+      P.AdMob.addListener('bannerFailedToLoad', () => setAd(0));
+      await P.AdMob.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
       await P.AdMob.prepareInterstitial({ adId: ADS.interstitial });
     } catch (e) { console.warn('AdMob', e); }
   }
@@ -29,7 +32,7 @@
   window.MirsadNative = {
     // كل خامس قراءة لخبر: إعلان بيني (بحد أدنى للإزعاج)
     onRead: async () => { if (premium() || !P.AdMob) return; if (++opens % 5 === 0) { try { await P.AdMob.showInterstitial(); await P.AdMob.prepareInterstitial({ adId: ADS.interstitial }); } catch {} } },
-    setPremium: async on => { localStorage.setItem('premium', on ? '1' : '0'); if (on) { try { await P.AdMob?.removeBanner(); } catch {} document.body.classList.remove('has-banner'); } },
+    setPremium: async on => { localStorage.setItem('premium', on ? '1' : '0'); if (on) { try { await P.AdMob?.removeBanner(); } catch {} setAd(0); } },
     resubscribe: push,
   };
   addEventListener('load', () => { ads(); push(); });
