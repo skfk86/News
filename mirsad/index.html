@@ -25,16 +25,24 @@
     <button class="icon-btn" id="themeBtn" aria-label="تبديل المظهر"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </div>
 </header>
+<div class="ticker" id="ticker" hidden aria-label="أسعار الصرف والطقس"></div>
 <div class="search" id="searchBar" hidden>
   <input id="q" type="search" placeholder="ابحث في الأخبار…" aria-label="ابحث في الأخبار" autocomplete="off">
 </div>
 <nav class="countries" role="tablist" aria-label="الدولة" id="countries"></nav>
 <nav class="cats" aria-label="التصنيف" id="cats"></nav>
+<div class="ptr" id="ptr" aria-hidden="true">↻</div>
 <main id="feed" tabindex="-1" aria-busy="true"></main>
 <nav class="bottom" aria-label="التنقل">
   <button class="tab active" data-view="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>الرئيسية</span></button>
+  <button class="tab" data-view="foryou"><svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>لك</span></button>
+  <button class="tab story-tab" data-act="stories" aria-label="القصص"><span class="ring"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span>قصص</span></button>
+  <button class="tab" data-view="topics"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span>متابعة</span><i class="badge-dot" id="topicBadge" hidden></i></button>
   <button class="tab" data-view="saved"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>المحفوظات</span></button>
 </nav>
+<dialog id="reader" class="sheet" aria-label="قراءة الخبر"></dialog>
+<dialog id="stories" class="stories" aria-label="قصص الأخبار"></dialog>
+<script src="native.js" defer></script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js" defer></script>
 </body>
