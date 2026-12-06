@@ -14,9 +14,11 @@
     try {
       await P.AdMob.initialize({});
       // نرفع شريط التنقل فوق الإعلان بمقدار ارتفاعه الفعلي
-      P.AdMob.addListener('bannerSizeChanged', s => setAd(s?.height || 0));
-      P.AdMob.addListener('bannerFailedToLoad', () => setAd(0));
+      P.AdMob.addListener('bannerAdSizeChanged', s => setAd(s?.height || 0));
+      P.AdMob.addListener('bannerAdFailedToLoad', () => setAd(0));
       await P.AdMob.showBanner({ adId: ADS.banner, adSize: 'ADAPTIVE_BANNER', position: 'BOTTOM_CENTER', margin: 0 });
+      // احتياط: إن لم يصل حدث الحجم نفترض ارتفاع الإعلان التكيّفي المعتاد
+      setTimeout(() => { if (!document.body.classList.contains('has-banner')) setAd(Math.min(90, Math.max(50, Math.round(innerWidth / 6.4)))); }, 2500);
       await P.AdMob.prepareInterstitial({ adId: ADS.interstitial });
     } catch (e) { console.warn('AdMob', e); }
   }
